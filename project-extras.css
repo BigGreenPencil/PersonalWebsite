@@ -10,7 +10,7 @@
 .lede { font-size: 1.15rem; line-height: 1.6; max-width: 62ch; }
 
 .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 2rem 0 3rem; }
-.stat { border-top: 2px solid var(--accent, #e8590c); padding-top: .75rem; }
+.stat { border-top: 2px solid var(--accent); padding-top: .75rem; }
 .stat strong { display: block; font-size: 1.9rem; line-height: 1.1; }
 .stat span { font-size: .85rem; color: var(--muted, #6b7280); }
 
@@ -18,7 +18,7 @@
 .process { list-style: none; counter-reset: step; padding: 0; margin: 2rem 0; }
 .process > li { counter-increment: step; position: relative; padding: 0 0 3rem 3.5rem; border-left: 1px solid var(--border, #d9dde3); margin-left: 1rem; }
 .process > li:last-child { border-left-color: transparent; padding-bottom: 0; }
-.process > li::before { content: counter(step); position: absolute; left: -1rem; top: -.1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent, #e8590c); color: #fff; font-weight: 700; font-size: .9rem; display: grid; place-items: center; }
+.process > li::before { content: counter(step); position: absolute; left: -1rem; top: -.1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: .9rem; display: grid; place-items: center; }
 .process h3 { margin: 0 0 .5rem; font-size: 1.2rem; }
 .process p { margin: 0 0 1rem; max-width: 62ch; }
 
@@ -31,7 +31,7 @@ figure.fig img { width: 100%; height: auto; display: block; border-radius: 6px; 
 .fig-grid.three { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 640px) { .fig-grid.two, .fig-grid.three { grid-template-columns: 1fr; } }
 
-.callout { border-left: 3px solid var(--accent, #e8590c); background: var(--surface, rgba(128,128,128,.08)); padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; max-width: 62ch; }
+.callout { border-left: 3px solid var(--accent); background: var(--surface, rgba(128,128,128,.08)); padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; max-width: 62ch; }
 .callout p { margin: 0; }
 .callout .callout-title { font-weight: 700; margin-bottom: .25rem; }
 

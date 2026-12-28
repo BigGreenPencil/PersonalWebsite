@@ -6,7 +6,7 @@
   --slate: #1C2B35;
   --slate-light: #2E4150;
   --steel: #4A6FA5;
-  --copper: #B5734C;
+  --accent: #3B5F94;
   --line: #D8D2C4;
 }
 
@@ -147,7 +147,7 @@ main {
 .hero .tagline {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.85rem;
-  color: var(--copper);
+  color: var(--accent);
   letter-spacing: 0.03em;
   margin-top: 0.6rem;
 }
@@ -159,10 +159,68 @@ main {
   color: var(--ink);
 }
 
+.hero .home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+}
+
+.hero .home-links a {
+  color: var(--slate);
+  border-bottom: 1px solid var(--slate);
+}
+
+.hero p.aside {
+  margin-top: 3rem;
+}
+
+/* two photos side by side at the same height; the numbers are each photo's width / height */
+.home-photos {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.home-photos img {
+  display: block;
+  min-width: 0;
+  border-radius: 6px;
+}
+
+.home-photos img:first-child {
+  flex: 689 1 0;
+  aspect-ratio: 758 / 1100;
+}
+
+.home-photos img:last-child {
+  flex: 1161 1 0;
+  aspect-ratio: 1170 / 1008;
+}
+
+.hero p.contact {
+  margin-top: 2.5rem;
+}
+
+.hero .contact-info {
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.hero .contact-info a:hover {
+  color: var(--accent);
+}
+
 /* ---------- Project index (numbered list) ---------- */
 
 .project-index {
   margin-top: 3.5rem;
+}
+
+.project-header + .project-index {
+  margin-top: 1rem;
 }
 
 .project-index h2 {
@@ -222,7 +280,7 @@ main {
   bottom: -2px;
   width: 100%;
   height: 1px;
-  background-color: var(--copper);
+  background-color: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.2s ease;
@@ -240,14 +298,10 @@ main {
 
 /* ---------- Scientific Experiments and Writing page ---------- */
 
-.project-index.papers {
-  margin-top: 2.5rem;
-}
-
 .papers .paper-info {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
-  color: var(--copper);
+  color: var(--accent);
   margin-top: 0.4rem;
 }
 
@@ -262,7 +316,7 @@ main {
 .project-header .label {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
-  color: var(--copper);
+  color: var(--accent);
   letter-spacing: 0.05em;
 }
 
