@@ -10,18 +10,23 @@
 <body>
 
   <nav class="site-nav">
-    <a href="index.html">Home</a>
-    <a href="about.html">About Me</a>
+    <div class="site-menu">
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu-list"><div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="project1.html">Multimode Microwave Flute Cavity</a>
+        <a href="project2.html" class="current" aria-current="page">Shadow Spine</a>
+        <a href="project3.html">Analog Capacitance Meter</a>
+        <a href="writing.html">Scientific Experiments and Writing</a>
+      </div></div>
+    </div>
   </nav>
 
   <main>
     <header class="project-header">
-      <p class="label">PROJECT 02</p>
       <h1>Shadow Spine: A Wearable Posture Monitor for Squats and Deadlifts</h1>
-      <div class="meta-row">
-        <span>TOOLS: SolidWorks, 3D printing, Arduino, soldering</span>
-        <span>TIMEFRAME: Fall 2025 (10 weeks)</span>
-      </div>
     </header>
 
     <figure class="project-hero">
@@ -39,13 +44,13 @@
       </p>
 
       <div class="stat-row">
-        <div class="stat"><strong>#1</strong><span>voted best in class</span></div>
+        <div class="stat"><strong>#1</strong><span>voted best in the class</span></div>
         <div class="stat"><strong>6</strong><span>potentiometer-based joints</span></div>
         <div class="stat"><strong>~1°</strong><span>max difference vs. protractor</span></div>
         <div class="stat"><strong>3</strong><span>full prototype generations</span></div>
       </div>
 
-      <h2>Problem</h2>
+      <h2>Problem Statement</h2>
       <p>
         Personal trainers are one of the best ways to learn good lifting form, and one of the
         most expensive. Most people learning to squat or deadlift get no feedback at all, and
@@ -214,5 +219,6 @@
     <a href="index.html" class="back-link">&larr; Back to all projects</a>
   </main>
 
+  <script src="menu.js"></script>
 </body>
 </html>

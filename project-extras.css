@@ -36,3 +36,10 @@ figure.fig img { width: 100%; height: auto; display: block; border-radius: 6px; 
 .callout .callout-title { font-weight: 700; margin-bottom: .25rem; }
 
 .team { color: var(--muted, #6b7280); font-size: .95rem; }
+
+/* largest width for any picture on the project pages; bigger ones shrink to this and are centered.
+   Change this one number to change them all. */
+:root { --photo-max: 414px; }
+.project-hero { max-width: var(--photo-max); margin: 1.5rem auto 3rem; }
+figure.fig { max-width: var(--photo-max); margin-inline: auto; }
+.fig-grid figure.fig { margin-inline: auto; width: 100%; }

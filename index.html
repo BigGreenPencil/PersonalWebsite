@@ -9,8 +9,18 @@
 <body>
 
   <nav class="site-nav">
-    <a href="index.html" class="current">Home</a>
-    <a href="about.html">About Me</a>
+    <div class="site-menu">
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu-list"><div class="menu-links">
+        <a href="index.html" class="current" aria-current="page">Home</a>
+        <a href="project1.html">Multimode Microwave Flute Cavity</a>
+        <a href="project2.html">Shadow Spine</a>
+        <a href="project3.html">Analog Capacitance Meter</a>
+        <a href="writing.html">Scientific Experiments and Writing</a>
+      </div></div>
+    </div>
   </nav>
 
   <main>
@@ -27,41 +37,34 @@
     </section>
 
     <section class="project-index">
-      <h2>PROJECTS — INDEX</h2>
+      <h2>PROJECTS</h2>
 
       <div class="project-entry">
-        <span class="num">01</span>
-        <div>
+        <a href="project1.html" class="photo"><img src="images/flute-cavity/hero-final-field.png" alt="HFSS simulation of the final folded flute cavity, showing bright lobes of electric field along the folded rows of drilled holes"></a>
+        <div class="text">
           <a href="project1.html" class="title">Multimode Microwave Flute Cavity</a>
-          <p class="desc">A one-line description of what this project is and what problem it solved.</p>
+          <p class="desc">A machined microwave cavity that catches and stores the photons scattered by defects in a silicon sample, so they can be read out later.</p>
         </div>
       </div>
 
-      <div class="project-entry">
-        <span class="num">02</span>
-        <div>
+      <div class="project-entry photo-right">
+        <a href="project2.html" class="photo"><img src="images/shadow-spine/hero-final-worn.jpg" alt="Team member wearing the Shadow Spine: an orange linked spine device strapped down the back with a control box at the hip"></a>
+        <div class="text">
           <a href="project2.html" class="title">Shadow Spine</a>
-          <p class="desc">A low-cost wearable that tracks spinal curvature and gives haptic feedback to teach safe squat and deadlift form. Voted best in class.</p>
+          <p class="desc">A low-cost wearable that tracks spinal curvature and gives haptic feedback to teach safe squat and deadlift form. Voted best in the class.</p>
         </div>
       </div>
 
       <div class="project-entry">
-        <span class="num">03</span>
-        <div>
-          <a href="project3.html" class="title">Project Three Title</a>
-          <p class="desc">A one-line description of what this project is and what problem it solved.</p>
-        </div>
-      </div>
-
-      <div class="project-entry">
-        <span class="num">04</span>
-        <div>
-          <a href="project4.html" class="title">Project Four Title</a>
-          <p class="desc">A one-line description of what this project is and what problem it solved.</p>
+        <a href="project3.html" class="photo"><img src="images/capacitance-meter/hero-final-breadboard.jpg" alt="The finished capacitance meter on two breadboards, one above the other: op amps, resistors and capacitors on the top one, and logic chips, colored jumper wires and four LEDs on the bottom one"></a>
+        <div class="text">
+          <a href="project3.html" class="title">Analog Capacitance Meter</a>
+          <p class="desc">A breadboard circuit that measures the capacitance of capacitors from 5 to 500 nF, showing the result as an LED signal and proportional voltage output.</p>
         </div>
       </div>
     </section>
   </main>
 
+  <script src="menu.js"></script>
 </body>
 </html>

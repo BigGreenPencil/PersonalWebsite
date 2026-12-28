@@ -52,23 +52,76 @@ a {
   z-index: 10;
 }
 
-.site-nav a {
+/* three-bar menu: menu.js opens it on hover, or with a tap on a phone */
+.site-menu {
+  position: relative;
+}
+
+.menu-button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 40px;
+  padding: 0 10px;
+  background: none;
+  border: 1px solid var(--slate);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.menu-button span {
+  height: 2px;
+  background-color: var(--slate);
+  transition: background-color 0.15s ease;
+}
+
+.site-menu.open .menu-button {
+  background-color: var(--slate);
+}
+
+.site-menu.open .menu-button span {
+  background-color: var(--paper);
+}
+
+.menu-list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  padding-top: 6px; /* gap below the button that still counts as hovering */
+}
+
+.site-menu.open .menu-list {
+  display: block;
+}
+
+.menu-links {
+  background: var(--paper);
+  border: 1px solid var(--slate);
+  border-radius: 2px;
+}
+
+.menu-links a {
+  display: block;
+  padding: 0.7rem 1rem;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.78rem;
   letter-spacing: 0.02em;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--slate);
+  white-space: nowrap;
   color: var(--slate);
-  border-radius: 2px;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.site-nav a:hover {
-  background-color: var(--slate);
-  color: var(--paper);
+.menu-links a + a {
+  border-top: 1px solid var(--line);
 }
 
-.site-nav a.current {
+.menu-links a:hover,
+.menu-links a:focus-visible,
+.menu-links a.current {
   background-color: var(--slate);
   color: var(--paper);
 }
@@ -123,18 +176,34 @@ main {
 }
 
 .project-entry {
-  display: grid;
-  grid-template-columns: 2.5rem 1fr;
-  gap: 1rem;
-  align-items: baseline;
-  padding: 1.1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 1.6rem 0;
   border-bottom: 1px solid var(--line);
 }
 
-.project-entry .num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.95rem;
-  color: var(--copper);
+/* photo on the right, with the words lined up against it */
+.project-entry.photo-right {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.project-entry .photo {
+  flex: 0 0 260px; /* photo width */
+}
+
+.project-entry .photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.project-entry .text {
+  flex: 1;
+  min-width: 0;
 }
 
 .project-entry a.title {
@@ -167,6 +236,25 @@ main {
   font-size: 0.95rem;
   color: #555;
   margin-top: 0.3rem;
+}
+
+/* ---------- Scientific Experiments and Writing page ---------- */
+
+.project-index.papers {
+  margin-top: 2.5rem;
+}
+
+.papers .paper-info {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--copper);
+  margin-top: 0.4rem;
+}
+
+.papers sup,
+.papers sub {
+  font-size: 0.65em;
+  line-height: 0;
 }
 
 /* ---------- Individual project page ---------- */
@@ -289,8 +377,16 @@ main {
   main {
     padding: 2.5rem 1.25rem 4rem;
   }
-  .project-entry {
-    grid-template-columns: 2rem 1fr;
+  /* on phones the photo sits above the words */
+  .project-entry,
+  .project-entry.photo-right {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+    text-align: left;
+  }
+  .project-entry .photo {
+    flex: none;
   }
 }
 
