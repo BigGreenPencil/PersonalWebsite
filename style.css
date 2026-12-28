@@ -61,6 +61,7 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: stretch; /* older iPhones otherwise shrink the three lines to nothing */
   gap: 5px;
   width: 44px;
   height: 40px;
