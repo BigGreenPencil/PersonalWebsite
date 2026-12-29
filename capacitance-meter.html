@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analog Capacitance Meter — Oliver Hoppe</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project-extras.css">
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <style>
+    /* space between back-to-back paragraphs, lists and small headings */
+    .project-body p + p, .project-body ul + p{margin-top:1rem}
+    .project-hero{margin-top:1.5rem;--photo-max:538px} /* top photo is 30% larger than the usual 414px */
+    /* equations */
+    .eq{margin:1.25rem 0 1.5rem;padding:.35rem 0;overflow-x:auto;overflow-y:hidden;max-width:62ch}
+    .eq .katex-display{margin:0}
+    .eq .katex{font-size:1.2rem}
+    @media (max-width:640px){.eq .katex{font-size:.95rem}}
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-menu">
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu-list"><div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="writing.html">Scientific Experiments and Writing</a>
+        <a href="flute-cavity.html">Multimode Microwave Flute Cavity</a>
+        <a href="shadow-spine.html">Shadow Spine</a>
+        <a href="safer-nail-gun.html">A Safer Nail Gun</a>
+        <a href="capacitance-meter.html" class="current" aria-current="page">Analog Capacitance Meter</a>
+      </div></div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="project-header">
+      <h1>Analog Capacitance Meter</h1>
+    </header>
+
+    <figure class="project-hero">
+      <img src="images/capacitance-meter/hero-final-breadboard.jpg" alt="The finished capacitance meter on two breadboards, one above the other: op amps, resistors and capacitors on the top one, and logic chips, colored jumper wires and four LEDs on the bottom one">
+      <figcaption>The finished capacitance meter.</figcaption>
+    </figure>
+
+    <section class="project-body">
+      <h2>Project Goal</h2>
+      <p>
+        The goal of the project was to get better at breadboarding and analog electronics in general by building a capacitance meter. I wanted to design the capacitance meter so that it displayed the capacitance of a capacitor under test as a voltage readout with LEDs indicating which decade of capacitance the test capacitor is in. The capacitance meter was built to accurately display the capacitance of capacitors ranging from 5 to 500 nF. Capacitors outside of this range would simply receive an LED output that indicates whether their capacitance is higher or lower than the test range.</p>
+
+      <h2>Approach</h2>
+      <ol class="process">
+
+        <li>
+          <h3>Initial Design</h3>
+          <p>First, an initial design for the capacitance meter was drawn by hand. I started with a Wien bridge oscillator which gave a steady sine wave output. This output was sent through the test capacitor, and then on to a transimpedance amplifier (TIA). The TIA takes in a current and outputs a proportional voltage.</p>
+          <p>These initial components made use of the differential equation for a capacitor, which says that the current through a capacitor depends on its capacitance and the rate of change of voltage across it.</p>
+          <div class="eq">
+            I(t) = C\,\frac{dV(t)}{dt}
+          </div>
+          <p>The oscillator sets the input voltage. It is always the same sine wave, with a fixed amplitude, A, as well as a fixed frequency, ω. Plugging into the previous equation gives the current through a capacitor.</p>
+          <div class="eq">
+            \begin{aligned}
+              V(t) &amp;= A\sin(\omega t) \\[.8em]
+              I(t) &amp;= \omega A\,C\cos(\omega t)
+            \end{aligned}
+          </div>
+          <p>The TIA then multiplies this current by its resistor, R<sub>f</sub>, and the resulting voltage output is</p>
+          <div class="eq">
+            V_{\text{peak}} = \underbrace{R_f\,\omega A}_{\text{constant}}\;C
+          </div>
+          <p>All of the constants in front of C, the capacitance of the capacitor under test, stay the same no matter which capacitor is being tested. This means the voltage output from the TIA is directly proportional to the capacitance.</p>
+          <p>The rest of the design was built around that idea:</p>
+          <ul>
+            <li><strong>Gain stage:</strong> makes the signal 10 times larger for small capacitors, and leaves it alone for large ones.</li>
+            <li><strong>Precision Peak detector:</strong> holds on to the top of the sine wave, so the output is a nearly steady voltage instead of a sine wave.</li>
+            <li><strong>Logic and LEDs:</strong> decide which gain to use and light up the LED for the correct range.</li>
+          </ul>
+          <figure class="fig">
+            <img src="images/capacitance-meter/block-diagram.png" alt="Hand-drawn block diagram: an oscillator feeds the test capacitor, then the transimpedance amplifier, a 10x or 1x gain stage and a precision peak detector. The output also goes to a logic block, which sets the gain and drives the LEDs">
+            <figcaption>The block diagram we ended up with. The logic looks at the output and tells the gain stage which gain to use.</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <h3>Auto Ranging and Precision Peak Detection</h3>
+          <p>I used a gain stage in combination with the precision peak detector to output a voltage signal proportional to the capacitance of the capacitor under test. For each test capacitor, the gain stage would start on 10x gain, and if the capacitor was detected to have a larger capacitance, the gain would drop to a 1x gain.</p>
+          <figure class="fig">
+            <img src="images/capacitance-meter/gain-stage.png" alt="Simulation plot of voltage over time. The blue gain stage signal grows until it reaches 5 volts, then drops to about 1 volt, while the green output line falls from 5 volts and levels off at 1 volt">
+            <figcaption>Simulating a capacitor in the upper range. The gain stage signal (blue) starts at 10x gain, reaches 5 V, and then drops to 1x. The green line is the circuit's output voltage.</figcaption>
+          </figure>
+          <p>The precision peak detector (PPD) was then used to convert the sinusoidal signal to a steady voltage output. The voltage output of the PPD jumps to the maximum of the sinusoidal signal leaving the gain stage. Then, the PPD output signal starts to decay, as governed by the RC time constant that may be manipulated by the choice of resistors and capacitors used to make the PPD. A time constant much larger than the period of the sine wave ensures the max stored output from the PPD does not decay too quickly.</p>
+          <figure class="fig">
+            <img src="images/capacitance-meter/precision-peak-detector.png" alt="Zoomed-in simulation plot. The green output line jumps up at each peak of the red sine wave, then slowly falls until the next peak, staying between about 0.98 and 1.04 volts">
+            <figcaption>A close-up of the simulation. The PPD output (green) jumps up at each peak of the sine wave (red), then slowly decays until the next one.</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <h3>Simulating the circuit</h3>
+          <p>I built the whole circuit in LTspice, a circuit simulator. Most of it worked, but the gain stage kept switching on and off in strange ways. I was stumped by this for a long time because the logic looked right.</p>
+          <p>The issue was found to be in the SR latch, the part that remembers which range the meter is in. An SR latch has two inputs, and they should never both be true at the same time, or the latch may enter an odd oscillatory behavior. There was an edge case in which both of the SR latch inputs were true. Once I fixed this, the circuit simulated as intended.</p>
+          <div class="fig-grid two">
+            <figure class="fig">
+              <img src="images/capacitance-meter/hand-schematic.png" alt="The full circuit schematic drawn by hand on grid paper">
+              <figcaption>The full circuit, drawn by hand.</figcaption>
+            </figure>
+            <figure class="fig">
+              <img src="images/capacitance-meter/ltspice-schematic.png" alt="The same circuit built in LTspice, with the oscillator on the left and the logic and LEDs on the right">
+              <figcaption>The same circuit in LTspice.</figcaption>
+            </figure>
+          </div>
+        </li>
+
+        <li>
+          <h3>Building it on a breadboard</h3>
+          <p>With the simulation working, I built the real circuit on a breadboard, testing each stage as I went. However, noise was entering the system somehow. I triple checked the wiring, and it was all correct. It turned out that my neatness was the issue. I wanted my board to be easy to follow, so I only placed wires north-south or east-west.</p>
+          <figure class="fig">
+            <img src="images/capacitance-meter/breadboard-in-progress.jpg" alt="A breadboard partway through the build, with four op amp chips down the middle and short, flat wires, resistors and capacitors around them">
+            <figcaption>The analog half of the circuit, partway through the build. There were too many connections between the wires here, so it was rebuilt and simplified.</figcaption>
+          </figure>
+          <p>This resulted in me using more wires than necessary. I learned that every time I added a wire to the breadboard, it included small additional capacitors, created from the interface between the conducting material in the wire and the conducting material in the breadboard. I rebuilt the circuit, only using one wire per connection. The board was less tidy, but all the noise was gone.</p>
+          <figure class="fig">
+            <img src="images/capacitance-meter/hero-final-breadboard.jpg" alt="The finished capacitance meter on two breadboards, one above the other: op amps, resistors and capacitors on the top one, and logic chips, colored jumper wires and four LEDs on the bottom one">
+            <figcaption>The rebuilt circuit, with fewer connections.</figcaption>
+          </figure>
+        </li>
+
+      </ol>
+
+      <h2>Result</h2>
+      <p>To use the meter, you plug in a capacitor, see which LED lights up, and read the output voltage on a multimeter or oscilloscope. In the lower range, 1 volt means 10 nF. In the upper range, 1 volt means 100 nF. Two more LEDs tell you if the capacitor is too small or too large to measure.</p>
+      <p>I checked the circuit with 13 test capacitors from 4.7 to 470 nF against their labeled values. Twelve of them read within 5% of their actual value, and most were within 3%. That is better than I had expected, since many of the capacitors themselves are only rated to within 5 to 10% from factory.</p>
+      <figure class="fig">
+        <img src="images/capacitance-meter/vout-vs-capacitance.png" alt="Graph of output voltage against capacitance on log scales. The voltage rises in a straight line up to 33 nF, drops at 47 nF where the meter changes range, then rises in a straight line again up to 470 nF">
+        <figcaption>Output voltage for each capacitor I tested. The drop in the middle is where the meter switches ranges, and the red lines mark the 5 to 500 nF range it was designed for.</figcaption>
+      </figure>
+      <p>The exception was the 47 nF capacitor. It is so close to the 50 nF boundary that the meter switched to the upper range when it should have stayed in the lower one. Sometimes, the 47 nF test capacitor would jump between high and low ranges as well.</p>
+
+      <h2>What I'd Do Differently</h2>
+      <p>To fix the problem around 50 nF, I would use Schmitt triggers in place of the comparators that check the range. Schmitt triggers use hysteresis to require the signal to move clearly past the switch limit before they switch back, so the meter would settle on one range instead of flipping between the two.</p>
+    </section>
+
+    <a href="projects.html" class="back-link">&larr; Back to all projects</a>
+  </main>
+
+  <!-- Draws the LaTeX inside each <div class="eq"> as an equation -->
+  <script src="katex/katex.min.js"></script>
+  <script>
+    document.querySelectorAll('.eq').forEach(function (eq) {
+      katex.render(eq.textContent.trim(), eq, { displayMode: true, throwOnError: false });
+    });
+  </script>
+
+  <script src="menu.js"></script>
+  <script src="analytics.js"></script>
+  <!-- Visitor counter: see the numbers at https://olivergoatcounter.goatcounter.com -->
+  <script data-goatcounter="https://olivergoatcounter.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

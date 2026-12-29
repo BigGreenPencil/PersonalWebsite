@@ -1,6 +1,6 @@
 // Google Analytics: see the numbers at https://analytics.google.com
 // Counts visits to the live site only. Skips copies opened from a computer,
-// and pages shown inside another page (the flute cavity animation in project1.html).
+// and pages shown inside another page (the flute cavity animation in flute-cavity.html).
 (function () {
   var id = 'G-144HP6Y4GZ';
   var live = /^(www\.)?oliverhoppe\.com$/.test(location.hostname);

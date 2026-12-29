@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flute Cavity — Oliver Hoppe</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project-extras.css">
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <style>
+    /* extras for this page (equations, embedded animation, image crops) */
+    .eq{margin:1.25rem 0 1.5rem;padding:.35rem 0;overflow-x:auto;overflow-y:hidden;max-width:62ch}
+    .eq .katex-display{margin:0}
+    .eq .katex{font-size:1.2rem}
+    @media (max-width:640px){.eq .katex{font-size:1rem}}
+    .process ul{max-width:62ch;margin:.5rem 0 1rem;padding-left:1.25rem}
+    .anim-wrap{margin:1.25rem 0;border:1px solid var(--border,#d9dde3);border-radius:6px;overflow:hidden}
+    iframe.anim{display:block;width:100%;height:530px;border:0}
+    @media (max-width:640px){iframe.anim{height:400px}}
+    .project-hero{margin-top:1.5rem} /* space between the title and the top picture */
+    figure.fig img.tall{aspect-ratio:3/4;object-fit:cover;object-position:center}
+    .fig-grid.final-pair{grid-template-columns:1.31fr 1.89fr} /* same height side by side */
+    .fig-grid.cube-pair{grid-template-columns:1.65fr .8fr}
+    @media (max-width:640px){.fig-grid.final-pair,.fig-grid.cube-pair{grid-template-columns:1fr}.fig-grid.cube-pair figure:last-child{max-width:260px}}
+    figure.fig img.product{aspect-ratio:4/3;object-fit:cover;object-position:center 60%}
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-menu">
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu-list"><div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="writing.html">Scientific Experiments and Writing</a>
+        <a href="flute-cavity.html" class="current" aria-current="page">Multimode Microwave Flute Cavity</a>
+        <a href="shadow-spine.html">Shadow Spine</a>
+        <a href="safer-nail-gun.html">A Safer Nail Gun</a>
+        <a href="capacitance-meter.html">Analog Capacitance Meter</a>
+      </div></div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="project-header">
+      <h1>The Flute Cavity: A High-Q Microwave Cavity for Storing Scattered Photons</h1>
+    </header>
+
+    <figure class="project-hero">
+      <img src="images/flute-cavity/hero-final-field.png" alt="HFSS simulation of the final folded flute cavity, showing bright lobes of electric field along the folded rows of drilled holes">
+      <figcaption>Simulated electric field in the final design.</figcaption>
+    </figure>
+
+    <section class="project-body">
+
+      <p class="lede">
+        The flute cavity is a high-Q microwave cavity built to catch photons scattered by defects in
+        a silicon sample. The cavity holds on to the photons that have similar frequencies to the
+        resonant frequencies the cavity was designed to store. The photons, as well as the frequencies
+        they resonate at, can be read out at a later time. I designed, simulated, and machined the flute
+        cavity in Fitz Lab, Mattias Fitzpatrick’s quantum technologies research lab at Dartmouth,
+        together with my research partner Sam Bryan.
+      </p>
+
+      <h2>Background</h2>
+      <p>
+        We are probing a silicon sample with microwave photons and watching for scattering from
+        two-level system (TLS) defects. The challenge was to design and build a high-Q cavity for the
+        scattered photons, where their electromagnetic frequencies can be stored and read out at
+        a later time.
+      </p>
+      <p>
+        Constraints: One summer and a final product that fits inside of the refrigerator in the lab.
+        (the scattering experiments all occur at 7 millikelvin inside a dilution refrigerator).
+      </p>
+
+      <h2>How it works</h2>
+      <p>
+        The setup pairs a low-Q cavity with the high-Q flute cavity, coupled through the silicon sample.
+        Step through the sequence below: drive the sample, switch the drive off, then read out what the
+        flute cavity stored.
+      </p>
+      <div class="anim-wrap">
+        <iframe class="anim" title="Animation of the flute cavity drive, storage, and readout sequence" loading="lazy" src="flute-cavity-animation.html"></iframe>
+      </div>
+
+      <h2>Approach</h2>
+
+      <h3>Design process</h3>
+      <ol class="process">
+
+        <li>
+          <h3>Starting from first principles</h3>
+          <p>
+            We began with the wave equation for electric and magnetic fields
+          </p>
+          <div class="eq">
+            \begin{aligned}
+              \nabla^2 \mathbf{E} &amp;= \mu_0 \varepsilon_0 \frac{\partial^2 \mathbf{E}}{\partial t^2} \\[1.4em]
+              \nabla^2 \mathbf{B} &amp;= \mu_0 \varepsilon_0 \frac{\partial^2 \mathbf{B}}{\partial t^2}
+            \end{aligned}
+          </div>
+          <p>We assume a separable solution for the electric field,</p>
+          <div class="eq">
+            \mathbf{E}(x, y, z, t) = X(x)\,Y(y)\,Z(z)\,T(t)
+          </div>
+          <p>and apply the boundary condition that the electric field parallel to a metal wall must vanish:</p>
+          <div class="eq">
+            E_\parallel = 0 \quad \text{at the metal walls}
+          </div>
+          <p>
+            This boundary condition requires standing-wave solutions, so the allowed wave numbers are
+          </p>
+          <div class="eq">
+            \begin{aligned}
+              k_x &amp;= \frac{n\pi}{a} \\[1.4em]
+              k_y &amp;= \frac{m\pi}{b} \\[1.4em]
+              k_z &amp;= \frac{l\pi}{d}
+            \end{aligned}
+          </div>
+          <p>and therefore</p>
+          <div class="eq">
+            k^2 = \biggl(\frac{n\pi}{a}\biggr)^2 + \biggl(\frac{m\pi}{b}\biggr)^2 + \biggl(\frac{l\pi}{d}\biggr)^2
+          </div>
+          <p>
+            Since ω = ck and ω = 2πf, we get the cavity frequency expression
+          </p>
+          <div class="eq">
+            f_{nml} = \frac{c}{2} \sqrt{\biggl(\frac{n}{a}\biggr)^2 + \biggl(\frac{m}{b}\biggr)^2 + \biggl(\frac{l}{d}\biggr)^2}
+          </div>
+        </li>
+
+        <li>
+          <h3>Tuning the mode families with geometry</h3>
+          <p>
+            The frequency equation gives rise to families of modes. For a 130 cm × 5.4 cm × 1.5 cm cavity there are
+            ten families and 1096 unevenly spaced modes between 1 and 15 GHz, far too crowded to use directly.
+          </p>
+          <figure class="fig">
+            <img src="images/flute-cavity/modes.png" alt="Mode families for a 130 by 5.4 by 1.5 centimeter cavity, shown as colored tick marks by frequency, with a histogram of modes per 250 megahertz below">
+            <figcaption>All mode families of the cavity: 10 families, 1096 modes in 1–15 GHz.</figcaption>
+          </figure>
+          <p>By fine tuning the cavity dimensions, we can pick which mode families matter:</p>
+          <ul>
+            <li><strong>Small Z dimension</strong> pushes the l mode families to higher frequencies, so they become irrelevant.</li>
+            <li><strong>Y dimension</strong> controls mode spacing.</li>
+            <li><strong>X dimension</strong> controls the base frequency.</li>
+          </ul>
+          <p>
+            Our solution is to grab the first mode family, (n, m, l) = (i, 1, 0), so there are no other
+            families of modes to worry about. Then, we adjust the X and Y dimensions to get the desired frequency range and
+            mode spacing. The remaining problem: modes within that family are not linearly spaced.
+            The fix was to use a taper in the geometry to cancel out the taper in the mode spacing.
+          </p>
+        </li>
+
+        <li>
+          <h3>A tapered first model</h3>
+          <p>
+            A quadratic taper was added to the Y dimension of the holes of the flute cavity to achieve linear
+            spacing of the resonant modes. After solving analytically for the required geometry, we built the
+            first model in SolidWorks: 2.8–5.2 GHz band with 100 MHz linear spacing, in a 130 cm × 5.4 cm × 1.5 cm cavity.
+            We then took the SolidWorks design into Ansys HFSS to simulate the modes.
+          </p>
+          <div class="fig-grid two">
+            <figure class="fig"><img src="images/flute-cavity/model100.png" alt="See-through SolidWorks model of the first flute cavity, a long, thin block with a row of drilled holes running its length"><figcaption>First model: 2.8–5.2 GHz, 100 MHz spacing</figcaption></figure>
+            <figure class="fig"><img src="images/flute-cavity/eig100.png" alt="HFSS eigenmode frequencies for the first model rising linearly from about 2.7 to 3.6 gigahertz over ten modes"><figcaption>HFSS eigenmode frequencies, modes 1–10</figcaption></figure>
+          </div>
+          <div class="fig-grid three">
+            <figure class="fig"><img src="images/flute-cavity/field100-mode1.png" alt="HFSS electric field plot of the first model showing one field lobe along the row of holes"><figcaption>Electric field, mode 1</figcaption></figure>
+            <figure class="fig"><img src="images/flute-cavity/field100-mode5.png" alt="HFSS electric field plot of the first model showing five field lobes along the row of holes"><figcaption>Electric field, mode 5</figcaption></figure>
+            <figure class="fig"><img src="images/flute-cavity/field100-mode10.png" alt="HFSS electric field plot of the first model showing ten field lobes along the row of holes"><figcaption>Electric field, mode 10</figcaption></figure>
+          </div>
+          <p>
+            The model simulated as we expected which means that the numerical and analytical solutions agree.
+            This reassured us and gave us confidence in our design.
+          </p>
+        </li>
+
+        <li>
+          <h3>Folding the cavity to fit inside the fridge</h3>
+          <p>
+            The final result has to be cooled to 7 millikelvin in a refrigerator, and a design about a meter long
+            is far too large. We needed a way to make it smaller, so we started a new design to see whether
+            the hole pattern could be folded. In simulation, there was no noticeable difference between
+            the folded and straight versions.
+          </p>
+          <div class="fig-grid two">
+            <figure class="fig"><img src="images/flute-cavity/model250-straight.png" alt="See-through SolidWorks model of the straight 250 megahertz design, a long block with one row of drilled holes"><figcaption>Straight: 2.8–5.2 GHz, 250 MHz spacing</figcaption></figure>
+            <figure class="fig"><img src="images/flute-cavity/model250-folded.png" alt="See-through SolidWorks model of the folded 250 megahertz design, a shorter, deeper block with the holes folded into two rows"><figcaption>Folded: 2.8–5.2 GHz, 250 MHz spacing</figcaption></figure>
+          </div>
+          <figure class="fig">
+            <img src="images/flute-cavity/eig250.png" alt="HFSS eigenmode frequencies of the straight and folded 250 megahertz designs, both rising linearly from about 2.9 to 5.2 gigahertz over ten modes and overlapping almost exactly">
+            <figcaption>HFSS eigenmode frequencies, modes 1–10: the folded and straight versions agree.</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <h3>Checking that the holes are sealed</h3>
+          <p>
+            We also checked the depth of the holes to make sure they were “sealed.” Each drilled hole acts as a
+            tiny circular waveguide with a cutoff frequency set by its diameter:
+          </p>
+          <div class="eq">
+            f_c = \frac{1.841\,c}{\pi d}
+          </div>
+          <p>
+            Since the cavity modes sit below this cutoff, the field cannot propagate up the hole. It decays
+            exponentially along the hole’s depth (the “stem”), and the length of the stem determines the Q:
+            how well sealed the cavity is.
+          </p>
+        </li>
+
+        <li>
+          <h3>The final design</h3>
+          <p>
+            For the final design, we went with 150 MHz mode spacing with 0.8 cm diameter holes. The HFSS field
+            plots show the lowest modes spreading out through the cavity. We can see that the taper in the
+            cavity's y dimension causes the lower modes to have most of their electromagnetic energy to be
+            confined to the larger region of the cavity.
+          </p>
+          <div class="fig-grid final-pair">
+            <figure class="fig"><img src="images/flute-cavity/model-final-folded.png" alt="See-through SolidWorks model of the folded final design, an aluminum block with drilled holes folded back and forth into several rows"><figcaption>Final design, folded: 150 MHz spacing</figcaption></figure>
+            <figure class="fig"><img src="images/flute-cavity/field-final-mode5.webp" alt="Animated HFSS electric field plot of the folded final design: five field lobes along the folded row of holes, growing and shrinking as the phase changes"><figcaption>Electric field, mode 5</figcaption></figure>
+          </div>
+        </li>
+
+        <li>
+          <h3>Learning how to machine the cavity</h3>
+          <p>
+            With the design finished, we had to realize the part on a CNC machine. The approach follows the
+            deep-drilling and cavity-opening method in Phys. Rev. Lett. 127, 107701 (2021).
+          </p>
+          <figure class="fig">
+            <img src="images/flute-cavity/prl.png" alt="Four-step machining diagram: drill holes from the top, drill from the bottom, open the cavity sideways with a cutter, then repeat three times">
+            <figcaption>The machining process we followed (Phys. Rev. Lett. 127, 107701).</figcaption>
+          </figure>
+          <p>
+            Before handing anything to the machine, I made a few test cavities on the manual end mill, where
+            every movement of the drill is controlled by hand, so I could feel the stress the drill endures. From the
+            experience on the end mill, I figured out what feed rates to program on the Haas mill. We had to
+            be very careful and use peck drilling to keep clearing aluminum chips from clogging the holes.
+            Such caution was used as the hole depth approached the limit of the depth-to-diameter rating for
+            the drill bit.
+          </p>
+          <figure class="fig">
+            <img src="images/flute-cavity/endmill.jpg" alt="A long drill bit in the manual end mill, above a small aluminum block held in a vise">
+            <figcaption>Practicing the final hole depth on the manual end mill, before delegating the drilling to the Haas mill.</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <h3>A test cavity on the end mill</h3>
+          <p>
+            Before machining the final design, we made a simplified test cavity to confront our biggest worry before committing to the
+            final part: whether the drill holes were deep enough for the evanescent seals to work. It was a crude
+            manufacturing process, made only with drill bits and not cleaned or honed on the inside.
+          </p>
+          <figure class="fig"><img class="product" src="images/flute-cavity/product.jpg" alt="The machined aluminum test cavity with two SMA connectors attached and blue cables connected"><figcaption>The test cavity with SMA pins attached</figcaption></figure>
+          <p>
+            We did observe mode resonances in the test cavity, which relieved our greatest concern: the drill holes being
+            too shallow and the evanescent seals not working.
+          </p>
+        </li>
+
+        <li>
+          <h3>Learning the Haas Mini Mill</h3>
+          <p>
+            For the final design, we opted to use the Haas Mini Mill, which is a fully programable CNC
+            machine. However, we first had to understand how to use the mill. We made a cube with sides 0.9
+            inches long. This 'simple' exercise taught us a lot about the mill, and most importantly, we
+            practiced machining one side of a part, and then flipping the part over, finding it again to the
+            nearest ten thousandth of an inch, and then continuing to mill the second side.
+          </p>
+          <div class="fig-grid cube-pair">
+            <figure class="fig"><img src="images/flute-cavity/cube-toolpath.png" alt="Fusion toolpath simulation of the practice cube, with the cutting tool above the block and colored lines showing its path"><figcaption>The cube's toolpath, simulated in Fusion</figcaption></figure>
+            <figure class="fig"><img src="images/flute-cavity/cube-machined.jpg" alt="The finished aluminum cube sitting on a dark wooden table"><figcaption>The machined cube</figcaption></figure>
+          </div>
+        </li>
+
+        <li>
+          <h3>Machining the Final Part</h3>
+          <p>
+            Now that we understood how to use the Haas Mill, we made a toolpath for the Flute Cavity in
+            Fusion, and machined the final part. After the machining in the Haas Mini Mill, we did post some post
+            processing, mostly consisting of reaming and then drilling the holes out with increasing grits of
+            ball hone for a final polish.
+          </p>
+          <figure class="fig">
+            <img src="images/flute-cavity/final-part-haas.jpg" alt="The final flute cavity block clamped in the Haas mill, with a long drill bit partway through drilling the folded pattern of holes">
+            <figcaption>Machining the final part on the Haas Mini Mill</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <h3>Next Steps</h3>
+          <p>
+            The next step is to test the cavity with a vector network analyzer. I am doing that this spring as
+            part of my senior thesis in physics at Middlebury College.
+          </p>
+        </li>
+
+      </ol>
+
+    </section>
+
+    <a href="projects.html" class="back-link">&larr; Back to all projects</a>
+  </main>
+
+  <!-- Draws the LaTeX inside each <div class="eq"> as an equation -->
+  <script src="katex/katex.min.js"></script>
+  <script>
+    document.querySelectorAll('.eq').forEach(function (eq) {
+      katex.render(eq.textContent.trim(), eq, { displayMode: true, throwOnError: false });
+    });
+  </script>
+
+  <script src="menu.js"></script>
+  <script src="analytics.js"></script>
+  <!-- Visitor counter: see the numbers at https://olivergoatcounter.goatcounter.com -->
+  <script data-goatcounter="https://olivergoatcounter.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

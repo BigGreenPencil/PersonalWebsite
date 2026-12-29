@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Safer Nail Gun — Oliver Hoppe</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project-extras.css">
+  <style>
+    /* space between back-to-back paragraphs, lists and small headings */
+    .project-body p + p, .project-body ul + p{margin-top:1rem}
+    .project-body ul + h3{margin-top:1.6rem}
+    .project-hero{margin-top:1.5rem}
+    /* the tall phone video */
+    figure.fig.clip{max-width:270px}
+    figure.fig.clip video{display:block;width:100%;height:auto;border-radius:6px;background:#000}
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-menu">
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu-list"><div class="menu-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Engineering Projects</a>
+        <a href="writing.html">Scientific Experiments and Writing</a>
+        <a href="flute-cavity.html">Multimode Microwave Flute Cavity</a>
+        <a href="shadow-spine.html">Shadow Spine</a>
+        <a href="safer-nail-gun.html" class="current" aria-current="page">A Safer Nail Gun</a>
+        <a href="capacitance-meter.html">Analog Capacitance Meter</a>
+      </div></div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="project-header">
+      <h1>A Safer Nail Gun</h1>
+    </header>
+
+    <figure class="project-hero">
+      <img src="images/nail-gun/hero-prototype.jpg" alt="The first nail gun prototype on a wood floor: a teal and purple 3D-printed body holding an Arduino-style board, with a metal pipe handle and a spring-loaded metal tip wired to the board">
+      <figcaption>My first prototype, with a tip that can sense skin.</figcaption>
+    </figure>
+
+    <section class="project-body">
+      <p class="lede">
+        I was working as a carpenter a couple of summers ago when I got a bit too complacent and
+        shot a framing nail through my hand. This experience got me thinking about whether there was
+        a way to make nail guns safer. As this project developed, the focus grew from strictly
+        engineering to include an entrepreneurial side.</p>
+
+      <h2>Problem Statement</h2>
+      <p>Commercial nail guns send an estimated 37,000 people to emergency rooms across the US every year, according to the CDC. How might I reduce this number?</p>
+
+      <h2>Approach</h2>
+
+      <h3>Design process</h3>
+      <ol class="process">
+
+        <li>
+          <h3>Initial Prototype</h3>
+          <p>My initial idea addressed the reason I was injured: how can a nail gun detect skin and refuse to fire? I built a prototype that used capacitive touch sensing to tell if the tip of the gun was in contact with skin or building material. A signal that the gun was in contact with skin would trigger a mechanism to stop the gun from firing. It worked quite well.</p>
+          <figure class="fig clip">
+            <video src="images/nail-gun/prototype-test.mp4" poster="images/nail-gun/prototype-test-poster.jpg" autoplay loop muted playsinline width="608" height="1080" aria-label="Video of the prototype being tested on skin, a sock, clothing and a wooden desk"></video>
+            <figcaption>Testing the prototype. The green light turns off when the nail gun is touching my skin, but otherwise stays on. The green light acts as a signal telling the nail gun if it is ok to fire or not.</figcaption>
+          </figure>
+        </li>
+
+        <li>
+          <h3>Putting the prototype on hold</h3>
+          <p>I pitched my idea to a professor in Dartmouth's business school, and he recommended I read Steve Blank's <em>The Lean Startup Revolution</em> and Ron Adner's
+            <em>The Wide Lens</em>. (I highly recommend them both) I learned about the product and consumer development cycle, and I realized that I was building around a solution before
+            I had fully understood the problem. I stopped work on the prototype until I had talked to the
+            people who would use it.
+          </p>
+        </li>
+
+        <li>
+          <h3>Interviewing</h3>
+          <p>To learn about my prospective consumers, I went to Home Depot and talked to about 40 people I met there who have experience with nail guns. I asked
+            how they used nail guns, what accidents or close calls they had seen, and whether they
+            would pay more for a safer tool. I transcribed each conversation and then looked for trends in the data</p>
+        </li>
+
+        <li>
+          <h3>Analyzing the Data</h3>
+          <p>After analyzing the conversations I had, I realized that there are three main types of nail gun injuries</p>
+          <ul>
+            <li><strong>Through the material:</strong> the nail passes through the wood, or hits a knot or curved grain and changes direction, then strikes the user's free hand. This was the most common, accounting for ~70% of accidents</li>
+            <li><strong>Rapid fire:</strong> the gun gets out of control in multi-shot mode and hits the user. (what I did to myself)</li>
+            <li><strong>Carrying:</strong> the user walks with a finger on the trigger and bumps the tip against themselves. This was the minority of cases.</li>
+          </ul>
+          <p>
+            My prototype had to touch skin to work, so it could not prevent the first kind at all, and
+            would catch only some of the other two. I was biased and assumed that most injuries happened the way
+            mine did, and the interviews showed me otherwise.
+          </p>
+        </li>
+
+        <li>
+          <h3>Rethinking the solution - the safety ring</h3>
+          <p>I realized that my initial solution only worked in the minority of cases, in which the gun has the opportunity to strike the user before anything else. The capacitive safety tip did nothing for cases in which the nail from the gun does strike construction material first, and then hits the user. I had many ideas of how to solve this and eventually settled on the safety ring. The safety ring is a silicone ring with a radar reflector, worn on the free hand. A transmitter and receiver on the nail gun detect how close the ring is to the gun tip. If the ring is within a certain vicinity of the tip of the nail gun (such as 1.5 nail lengths), a light on the gun that is normally green will light up red, to alert the user they may be putting themselves in harms way.</p>
+          <figure class="fig">
+            <img src="images/nail-gun/safety-ring-sketch.png" alt="Hand sketch of the Safety Ring system: a blue ring on a hand reflects a radar signal back to a transmitter and receiver on top of a nail gun, next to red and green warning lights, a nail length switch, a signal processor and a battery">
+            <figcaption>My sketch of the Safety Ring. Radar on the nail gun tracks a ring on the user's free hand and warns them when that hand is too close.</figcaption>
+          </figure>
+          <p>A common response during my interview process was that no one who used nail guns regularly would want a safety feature that actually stops the nail from firing as it may interfere with their workflow. So, my design opted for a light that warns the user they might be in a dangerous position, but doesn't do more than that. This also allowed me to make the safety ring a modular device, that could be added to any nail gun, opening up a larger market share than the previous design, users who already have nail guns and don't necessarily want to buy a new one just for an additional safety feature.</p>
+        </li>
+
+      </ol>
+
+      <h2>Current Result</h2>
+      <p>I relayed the idea back to some of the prospective consumers whom I had originally surveyed. I was surprised to see how enthusiastic their response to the change of approach was.</p>
+      <p>
+        The Safety Ring is a design concept, and I have not built the radar version yet. Unfortunately, the cost of a lot of the technology needed to make the radar vision work is outside the scope of this projects funding. However, I believe that the lessons I learned on the way, especially about the business side of thing, are invaluable, and this project sparked my interest in entrepreneurship and I continued learning and reading up on the subject.</p>
+
+      <h2>What I'd Do Differently</h2>
+      <p>
+        I would talk to users before building anything. The most important thing I learned is to commit
+        to a problem instead of a particular solution. If you commit to solving a problem, pivoting on your approach to solving it is much easier to do. I would also build a larger group of reviewers
+        early on, because the people who followed the project from the start gave the most useful
+        feedback.</p>
+    </section>
+
+    <a href="projects.html" class="back-link">&larr; Back to all projects</a>
+  </main>
+
+  <script src="menu.js"></script>
+  <script src="analytics.js"></script>
+  <!-- Visitor counter: see the numbers at https://olivergoatcounter.goatcounter.com -->
+  <script data-goatcounter="https://olivergoatcounter.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
